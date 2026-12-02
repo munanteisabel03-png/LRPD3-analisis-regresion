@@ -1,0 +1,96 @@
+---
+title: 'LRPD3: Análisis de la relación entre las horas de práctica de R y el puntaje
+  obtenido en estadística'
+author: "Muñante Rivera Isabel"
+date: "2026-12-02"
+output: pdf_document
+---
+## 1. Introducción
+
+El análisis estadístico permite organizar, interpretar y comprender la información obtenida durante una investigación. En el presente trabajo se analiza la relación entre las horas dedicadas a practicar R y los puntajes obtenidos en una evaluación de estadística, utilizando una base de datos simulada.
+Para desarrollar el estudio se emplean herramientas estadísticas descriptivas e inferenciales, así como un modelo de regresión lineal simple. De esta manera, se busca identificar el comportamiento de las variables y evaluar si las horas de práctica permiten explicar parte de la variación de los puntajes obtenidos.
+
+## 2. Objetivos
+
+2.1. Objetivo general
+
+Analizar la relación entre las horas dedicadas a practicar R y los puntajes obtenidos en una evaluación de estadística mediante procedimientos estadísticos y un modelo de regresión lineal simple.
+
+2.2. Objetivos específicos
+
+- Describir las variables de la base de datos.
+- Identificar y tratar los datos faltantes.
+- Calcular medidas estadísticas descriptivas.
+- Evaluar la relación entre las variables mediante la correlación de Pearson.
+- Ajustar e interpretar un modelo de regresión lineal simple.
+
+## 3. Descripción y preparación de los datos
+
+La base de datos utilizada contiene 11 registros y tres variables: identificador, horas de práctica y puntaje obtenido. Se realizó una revisión inicial para conocer la estructura de los datos, identificar posibles valores faltantes y preparar la información para el análisis estadístico.
+
+```{r}
+datos <- read.csv("datos/practica.csv")
+
+str(datos)
+
+summary(datos)
+
+datos_completos <- na.omit(datos[, c("horas", "puntaje")])
+
+cat("Registros originales:", nrow(datos), "\n")
+cat("Registros completos:", nrow(datos_completos), "\n")
+cat("Registros excluidos:",
+    nrow(datos) - nrow(datos_completos), "\n")
+```
+
+## 4. Ajuste del modelo de regresión lineal
+
+Para analizar cómo se relacionan las horas dedicadas a practicar R con el puntaje obtenido en la evaluación de estadística, se aplicó un modelo de regresión lineal simple. Este modelo permite evaluar si las horas de práctica ayudan a explicar las variaciones en los puntajes obtenidos.
+
+```{r}
+modelo <- lm(puntaje ~ horas, data = datos_completos)
+
+summary(modelo)
+```
+
+## 5. Interpretación de los resultados
+
+Los resultados del modelo de regresión lineal muestran que existe una relación positiva entre las horas dedicadas a practicar R y el puntaje obtenido en la evaluación de estadística. El coeficiente de las horas fue de 0.8545, lo que indica que por cada hora adicional de práctica, el puntaje aumenta aproximadamente 0.85 puntos en promedio. Asimismo, el coeficiente de determinación (R²) fue de 0.8847, lo que significa que el modelo explica el 88.47 % de la variabilidad de los puntajes. Por otro lado, el valor de significancia fue de 0.0000508, siendo menor a 0.05, por lo que la relación encontrada es estadísticamente significativa. En conjunto, estos resultados sugieren que dedicar más horas a la práctica de R se relaciona con mejores resultados en la evaluación, aunque esto no significa necesariamente que exista una relación de causa y efecto.
+
+## Gráfico del modelo:
+```{r}
+plot(datos_completos$horas,
+     datos_completos$puntaje,
+     main = "Regresión lineal: horas de práctica y puntaje",
+     xlab = "Horas de práctica de R",
+     ylab = "Puntaje en estadística",
+     pch = 19)
+
+abline(modelo, col = "red", lwd = 2)
+```
+
+## 6. Evaluación del modelo
+
+Para evaluar el ajuste del modelo de regresión lineal, se analizaron los residuos mediante gráficos de diagnóstico. Estos permiten observar si existen patrones importantes en los errores y comprobar si el modelo representa adecuadamente la relación entre las horas de práctica y los puntajes obtenidos.
+
+```{r}
+par(mfrow = c(2, 2))
+plot(modelo)
+par(mfrow = c(1, 1))
+```
+
+## Interpretación de los gráficos de diagnóstico
+
+Los gráficos de diagnóstico permiten evaluar el comportamiento de los residuos del modelo de regresión lineal. En general, los residuos se distribuyen alrededor de cero y presentan una dispersión relativamente estable. El gráfico Q-Q muestra que los puntos siguen aproximadamente la línea de referencia, aunque existen algunas desviaciones. Asimismo, el gráfico de residuos frente al leverage permite identificar una observación con mayor influencia potencial. Por ello, aunque el modelo presenta un ajuste favorable, es importante interpretar los resultados con precaución, considerando que el análisis se realizó con una muestra pequeña de diez observaciones.
+
+## 7. Conclusiones
+
+El análisis realizado permitió identificar una relación lineal positiva y estadísticamente significativa entre las horas dedicadas a practicar R y los puntajes obtenidos en la evaluación de estadística. El modelo de regresión lineal presentó un coeficiente de determinación de 88.47 %, mostrando un buen ajuste a los datos analizados. Sin embargo, debido al tamaño reducido de la muestra y a que se utilizaron datos simulados, los resultados deben interpretarse con cautela. Finalmente, el desarrollo de este análisis permitió aplicar herramientas estadísticas y organizar el procedimiento mediante un documento reproducible en R.
+
+## 8. Bibliografía 
+
+- R Core Team. (2026). R: A language and environment for statistical computing. R Foundation for Statistical Computing. https://r.project.org/
+
+- RStudio Team. (2026). RStudio: Integrated Development Environment for R. Posit Software. https://posit.co/
+
+- Montgomery, D. C., Peck, E. A., & Vining, G. G. (2021). Introduction to linear regression analysis (6th ed.). Wiley.
